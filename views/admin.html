@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+</head>
+<body>
+  <h2>Invite Student</h2>
+
+  <form method="POST" action="/invite">
+    <input type="text" name="name" placeholder="Student Name" required />
+    <br><br>
+    <input type="email" name="email" placeholder="Student Email" required />
+    <br><br>
+    <input type="password" name="password" placeholder="Temporary Password" required />
+    <br><br>
+    <button type="submit">Invite Student</button>
+  </form>
+
+  <hr>
+
+  <h2>My Students</h2>
+  <button onclick="loadStudents()">Load Students</button>
+
+  <ul id="studentList"></ul>
+
+  <script>
+    function loadStudents() {
+      fetch("/students")
+        .then(res => res.json())
+        .then(data => {
+          const list = document.getElementById("studentList");
+          list.innerHTML = "";
+
+          data.forEach(student => {
+            const li = document.createElement("li");
+            li.textContent = student.name + " (" + student.email + ")";
+            list.appendChild(li);
+          });
+        });
+    }
+  </script>
+</body>
+</html>
+<a href="/logout">Logout</a>
+
