@@ -20,6 +20,12 @@
 
   <h2>My Students</h2>
   <button onclick="loadStudents()">Load Students</button>
+  <hr>
+
+<h2>Student Analytics</h2>
+<button onclick="loadStudentCount()">Load Student Count</button>
+
+<p id="studentCount"></p>
 
   <ul id="studentList"></ul>
 
@@ -38,6 +44,16 @@
           });
         });
     }
+
+    function loadStudentCount() {
+  fetch("/student-count")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("studentCount").textContent =
+        "Total Students Invited: " + data.totalStudents;
+    });
+}
+
   </script>
 </body>
 </html>
