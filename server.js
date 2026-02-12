@@ -46,7 +46,7 @@ function requireAdmin(req, res, next) {
 /* ---------- ROUTES ---------- */
 
 app.get("/", (req, res) => {
-  res.send("Server is running");
+  res.redirect("/login");
 });
 
 /* Login page */
@@ -123,6 +123,21 @@ app.get("/students", requireLogin, requireAdmin, (req, res) => {
   );
 });
 
+/* ---------- STUDENT COUNT ---------- */
+app.get("/student-count", requireLogin, requireAdmin, (req, res) => {
+  db.get(
+    `SELECT COUNT(*) as count FROM users
+     WHERE role = 'STUDENT' AND invited_by = ?`,
+    [req.session.user.id],
+    (err, row) => {
+      if (err) {
+        return res.send("Error fetching student count");
+      }
+      res.json({ totalStudents: row.count });
+    }
+  );
+});
+
 /* ---------- STUDENT DASHBOARD ---------- */
 app.get("/student", requireLogin, (req, res) => {
   res.send("Welcome Student");
@@ -136,6 +151,6 @@ app.get("/logout", (req, res) => {
 });
 
 /* ---------- SERVER (ALWAYS LAST) ---------- */
-app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000");
+app.listen(3030, () => {
+  console.log("Server running on http://localhost:3030");
 });
